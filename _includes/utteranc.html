@@ -1,8 +1,24 @@
-<script src="https://utteranc.es/client.js"
-        repo="volkale/volkale.github.io"
-        issue-term="title"
-        label="blogpost-comment"
-        theme="github-light"
-        crossorigin="anonymous"
-        async>
-  </script>
+<div id="comments">
+  <p>Comments are stored on GitHub. Loading them connects your browser to utteranc.es and GitHub, which then receive your IP address. See the <a href="/privacy">privacy policy</a>.</p>
+  <button type="button" id="load-comments">Load comments</button>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('comments');
+    function load() {
+      var s = document.createElement('script');
+      s.src = 'https://utteranc.es/client.js';
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.setAttribute('repo', 'volkale/volkale.github.io');
+      s.setAttribute('issue-term', 'title');
+      s.setAttribute('label', 'blogpost-comment');
+      s.setAttribute('theme', 'github-light');
+      box.innerHTML = '';
+      box.appendChild(s);
+    }
+    document.getElementById('load-comments').addEventListener('click', load);
+    // Coming back from the GitHub sign-in: the reader has already chosen to load comments.
+    if (new URLSearchParams(location.search).has('utterances')) load();
+  })();
+</script>
