@@ -2,8 +2,11 @@
 layout: default
 comments: true
 ---
-<!-- <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script> -->
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+  // The renderers and languages these menus offer are not hosted here.
+  MathJax.Hub.Config({ MathMenu: { showRenderer: false, showLocale: false }, "HTML-CSS": { imageFont: null } });
+</script>
+<script src="/assets/mathjax-2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 <h1>{{ page.title }}</h1>
 <p class="meta">{{ page.date | date_to_string }}</p>
